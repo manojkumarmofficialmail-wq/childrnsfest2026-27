@@ -1,0 +1,7 @@
+# Real participant data (children in care) - never commit
+childrensfestival/
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.json

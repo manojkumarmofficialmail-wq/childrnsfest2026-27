@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Children's Fest 2026-27 – Fest Manager</title>
+<meta name="claude:search" content="A festival management app for a children's arts fest: register participants, generate chest numbers, build a stage-wise timetable, enter three judges' criteria marks and see event winners and district championship points. Tabs for registration, chest numbers, schedule, judging, results and setup, in a bright sky-blue and yellow festival style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#1592d6;--sky2:#e5f4fc;--yel:#ffc928;--red:#c8102e;--ink:#10223a;--mut:#5a6b80;--line:#d5e1eb;--bg:#f5f9fc;--card:#fff;--ok:#11803f;--warn:#b45309}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,"Noto Sans Malayalam",system-ui,sans-serif;overflow-x:clip}
+.ml,td,th,select,input,button,label{font-family:Inter,"Noto Sans Malayalam",system-ui,sans-serif}
+header{background:var(--sky);color:#fff}
+.top{max-width:1240px;margin:auto;padding:18px 16px 0;display:flex;gap:10px 20px;align-items:end;flex-wrap:wrap;justify-content:space-between}
+.top h1{font:700 clamp(24px,4vw,34px)/1.05 Outfit,"Noto Sans Malayalam",sans-serif;margin:0}
+.top p{margin:4px 0 0;font-size:14px;opacity:.92}
+.pill{background:var(--yel);color:var(--ink);border-radius:99px;padding:4px 12px;font-weight:600;font-size:13px}
+nav{max-width:1240px;margin:auto;padding:12px 16px 0;display:flex;gap:2px;overflow-x:auto}
+nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px 10px 0 0;font-weight:600;white-space:nowrap;font-size:14px}
+nav a:hover{background:#ffffff22}
+nav a.on{background:var(--bg);color:var(--ink)}
+main{max-width:1240px;margin:auto;padding:20px 16px 80px}
+h2{font:700 24px/1.15 Outfit,"Noto Sans Malayalam",sans-serif;margin:0 0 4px}
+h3{font:600 18px/1.2 Outfit,"Noto Sans Malayalam",sans-serif;margin:0 0 10px}
+.sub{color:var(--mut);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font:700 30px/1.1 Outfit,sans-serif}
+.kpi span{color:var(--mut);font-size:13px}
+.kpi.hi{background:var(--sky);color:#fff;border-color:var(--sky)}.kpi.hi span{color:#e8f6ff}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--mut);font-weight:600;background:#f8fbfd}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.row>*{flex:1 1 180px}
+.row>.fit{flex:0 0 auto}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut);font-weight:500}
+input,select,textarea{font-size:16px;padding:9px 10px;border:1px solid #b9cad8;border-radius:9px;background:#fff;color:var(--ink);width:100%}
+input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--sky)}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #7cc7f0;outline-offset:1px}
+button,.btn{font-size:14px;font-weight:600;padding:10px 14px;min-height:42px;border-radius:10px;border:1px solid var(--sky);background:var(--sky);color:#fff;cursor:pointer;white-space:nowrap}
+button.ghost{background:#fff;color:var(--sky)}
+button.warn{background:#fff;color:var(--red);border-color:var(--red)}
+button.armed{background:var(--red);color:#fff;border-color:var(--red)}
+button.sm{min-height:32px;padding:5px 10px;font-size:13px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chk{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:#fff;font-size:14px;cursor:pointer}
+.chk.on{border-color:var(--sky);background:var(--sky2)}
+.chk.dis{opacity:.4;cursor:not-allowed}
+.tag{display:inline-block;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:600;background:var(--sky2);color:#0b5f8d;white-space:nowrap}
+.tag.g{background:#fde7ec;color:#9b1236}.tag.b{background:#e3ecff;color:#1d3f99}.tag.y{background:#fff3c4;color:#6b4d00}.tag.ok{background:#dcf5e6;color:var(--ok)}
+.err{background:#fdecee;border:1px solid #f3b6bf;color:#8a0f22;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.note{background:#fff8dc;border:1px solid #f0d77a;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.okbox{background:#e6f7ed;border:1px solid #9fd8b4;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.mut{color:var(--mut)}.small{font-size:13px}
+.chest{font:700 15px Outfit,sans-serif;letter-spacing:.02em}
+.bar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 56px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.bar i{display:block;height:22px;border-radius:6px;background:var(--sky)}
+.bar.top1 i{background:var(--yel)}.bar.top2 i{background:#9fb3c8}.bar.top3 i{background:#d08b4c}
+.podium{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:6px 0 16px}
+.pod{border-radius:14px;padding:16px;color:var(--ink);border:1px solid var(--line);background:#fff}
+.pod.p1{background:var(--yel);border-color:var(--yel)}.pod.p2{background:#e7eef5}.pod.p3{background:#f6e2cf}
+.pod small{font-weight:600;font-size:13px}.pod b{display:block;font:700 22px/1.15 Outfit,sans-serif;margin:4px 0}
+.stages{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.stg{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stg h4{margin:0;padding:9px 12px;background:var(--ink);color:#fff;font:600 15px "Noto Sans Malayalam",Outfit,sans-serif;display:flex;justify-content:space-between;gap:8px}
+.ev{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 12px;font-weight:400;min-height:0;white-space:normal}
+.ev:hover{background:var(--sky2)}.ev.sel{background:#fff3c4}
+.ev b{font-weight:600}.ev .t{font:600 13px Outfit,sans-serif;color:var(--sky)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.tabs button{background:#fff;color:var(--ink);border-color:var(--line)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mk{width:64px;padding:6px;text-align:center;font-size:16px}
+.mk.bad{border-color:var(--red);background:#fdecee}
+tr.abs td{opacity:.45}
+.pos{font:700 15px Outfit,sans-serif}
+.pos1{color:#a77800}.pos2{color:#5b6b7c}.pos3{color:#a0521d}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw}
+#toast.show{opacity:1}
+#print{display:none}
+.res{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.res h4{margin:0 0 6px;font:600 15px "Noto Sans Malayalam",Outfit,sans-serif}
+footer{max-width:1240px;margin:auto;padding:0 16px 30px;color:var(--mut);font-size:13px}
+@media(max-width:600px){table{font-size:13px}.bar{grid-template-columns:minmax(0,110px) minmax(0,1fr) 44px}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+@media print{
+ body{background:#fff}
+ body>*:not(#print){display:none!important}
+ #print{display:block;font:12pt/1.4 "Noto Sans Malayalam",Inter,sans-serif;color:#000}
+ #print table{font-size:11pt}#print th,#print td{border:1px solid #000;padding:5px 7px;color:#000;background:#fff}
+ .ph{text-align:center;margin-bottom:10px}.ph h2{font-size:15pt;margin:6px 0 0;text-transform:uppercase}
+ .pb{break-after:page}
+ .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+ .badge{border:2px solid #000;border-radius:10px;padding:10px;text-align:center;break-inside:avoid}
+ .badge b{display:block;font:700 40pt/1.1 Outfit,sans-serif}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div><h1 id="festTitle">Children's Fest 2026-27</h1><p id="festSub">Women and Child Development Department · State Child Protection Society</p></div>
+  <span class="pill" id="saveState">Prototype · data saved in this browser</span>
+ </div>
+ <nav id="nav">
+  <a href="#dashboard">Dashboard</a><a href="#register">Registration</a><a href="#chest">Chest numbers</a><a href="#schedule">Stage &amp; schedule</a><a href="#judging">Judging</a><a href="#results">Results</a><a href="#setup">Setup</a>
+ </nav>
+</header>
+<main id="main"></main>
+<footer>Prototype for demonstration. All data stays in this browser (localStorage). Use Setup → Export backup to move it to another computer.</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="print"></div>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+<script>
+{
+/* ---------------- master data (from 2026-27 entry sheet and 2025-26 files) ---------------- */
+const LS='childrensfest-2026-27-v1';
+const DISTRICTS=['Thiruvananthapuram','Kollam','Pathanamthitta','Alappuzha','Kottayam','Idukki','Ernakulam','Thrissur','Palakkad','Malappuram','Kozhikode','Wayanad','Kannur','Kasaragod'];
+const GEN={F:'Girls',M:'Boys'};
+const NJ=3;
+const HOMES=[
+['Government Children\'s Home (Boys), Poojappura, Thiruvananthapuram','Thiruvananthapuram','M'],
+['Government Children\'s Home (Boys), Beach Road, Kollam','Kollam','M'],
+['Government Children\'s Home (Boys), Thiruvanchoor, Kottayam','Kottayam','M'],
+['Government Children\'s Home (Girls), Mayithara, Alappuzha','Alappuzha','F'],
+['Government Children\'s Home (Boys), Nooranad, Alappuzha','Alappuzha','M'],
+['Government Children\'s Home (Girls), Kakkanad, Ernakulam','Ernakulam','F'],
+['Government Children\'s Home (Boys), Vellimaadukunnu, Kozhikkode','Kozhikode','M'],
+['Government Children\'s Home (Girls), Vellimaadukunnu, Kozhikkode','Kozhikode','F'],
+['Government Children\'s Home (Boys), Ramavarmapuram, Thrissur','Thrissur','M'],
+['Government Children\'s Home (Girls), Thalassery, Kannur','Kannur','F'],
+['Government Children\'s Home (Boys), Wayalathala, Pathanamthitta','Pathanamthitta','M'],
+['Government Children\'s Home (Boys), Thavanur, Malappuram','Malappuram','M'],
+['Government Children\'s Home (Boys), Muttikkulangara, Palakkad','Palakkad','M'],
+['Government Children\'s Home (Boys), Kaniyambata, Wayanad','Wayanad','M'],
+['Government Children\'s Home (Boys), Thalassery, Kannur','Kannur','M'],
+['Government Children\'s Home (Boys), Paravanadukkam, Kasargod','Kasaragod','M'],
+['Entry Home for Girls, Trivandrum','Thiruvananthapuram','F'],
+['SOS Model Home, Trivandrum','Thiruvananthapuram','X'],
+['Entry Home for Girls, Kollam','Kollam','F'],
+['Entry Home for Girls, Konni','Pathanamthitta','F'],
+['Entry Home for Girls, Alappuzha','Alappuzha','F'],
+['Entry Home for Girls, Idukki','Idukki','F'],
+['Entry Home for Girls, Kottayam','Kottayam','F'],
+['Entry Home for Girls, Ernakulam','Ernakulam','F'],
+['SOS Model Home, Ernakulam','Ernakulam','X'],
+['Entry Home for Girls, Thrissur','Thrissur','F'],
+['Model Home for Girls, Thrissur','Thrissur','F'],
+['Mental Health Home, Thrissur','Thrissur','X'],
+['Entry Home for Girls, Palakkad','Palakkad','F'],
+['SOS Model Home, Palakkad','Palakkad','X'],
+['Entry Home for Girls, Malappuram','Malappuram','F'],
+['Entry Home for Girls, Kozhikode','Kozhikode','F'],
+['Entry Home, Wayanad','Wayanad','F'],
+['Entry Home for Girls, Kannur','Kannur','F'],
+['Entry Home for Girls, Kasargode','Kasaragod','F']
+].map(([name,district,g],i)=>({id:'h'+(i+1),name,district,g}));
+// preferred day (0-based) per item, following the 2025-26 programme notice
+const DEFDAY={TV:0,LG:0,PP:0,SK:0,NP:0,MO:0,MI:0,KR:0,KV:0,OP:1,CM:1,PR:1,KP:1,UR:1,DP:1,DW:1,NN:1,SN:2,FD:2,CD:2,MP:2,SG:2};
+// code, Malayalam, English, type, off-stage, default stage index, minutes, categories, genders, criteria (ScoreSheet 2025-26)
+const ITEMS=[
+['PP','പദ്യ പാരായണം','Recitation','I',0,4,5,'SJ JR SR','F M','മനഃപാഠം|അക്ഷരസ്ഫുടത|ഭാവം|ആശയം'],
+['LG','ലളിതഗാനം','Light Music','I',0,4,5,'SJ JR SR','F M','ശാരീരം|ശ്രുതിലയം|താളം|സാഹിത്യ ശുദ്ധി'],
+['MP','മാപ്പിളപ്പാട്ട്','Mappilappattu','I',0,2,5,'SJ JR SR','F M','സാഹിത്യം|താളം|മാപ്പിളത്തനിമ|ശ്രുതിലയം'],
+['MI','മിമിക്രി','Mimicry','I',0,3,5,'SJ JR SR','F M','വിഷയത്തോടുള്ള നീതിപുലർത്തൽ|അനുകരണ സാമർത്ഥ്യം|അഭിനയം|തന്മയത്വം'],
+['MO','മോണോആക്റ്റ്','Mono Act','I',0,3,5,'SJ JR SR','F M','ആശയം|ഭാവാഭിനയം|പാത്രവത്ക്കരണം|സംഭാഷണം'],
+['PR','പ്രസംഗം','Speech','I',0,3,5,'SJ JR SR','F M','സഭാകമ്പമില്ലായ്മ|അക്ഷരസ്ഫുടത|ആശയസ്ഫുടത|ധാരാവാഹിത്വം'],
+['KP','കഥ പറയൽ','Story Telling','I',0,3,5,'SJ','F M','ഉച്ചാരണം|കഥാവസ്തു|അഭിനയം|അവതരണം'],
+['KR','കഥാരചന','Story Writing','I',1,5,60,'SJ JR SR','F M','ഭാഷ|സർഗ്ഗാത്മകത|ആവിഷ്കാര രീതി|പ്രതിപാദന രീതി'],
+['KV','കവിതാരചന','Poem Writing','I',1,5,60,'SJ JR SR','F M','ഭാഷ|സർഗ്ഗാത്മകത|താളം|പ്രതിപാദനരീതി'],
+['UR','ഉപന്യാസ രചന','Essay Writing','I',1,4,60,'SJ JR SR','F M','ഭാഷ|സർഗ്ഗാത്മകത|അവതരണരീതി|വിഷയത്തിലുള്ള അറിവ്'],
+['CM','ക്ലേ മോഡലിങ്','Clay Modelling','I',1,5,60,'SJ JR SR','F M','വിഷയവുമായുള്ള ബന്ധം|സംഗ്രഥനം|മനോഹാരിത|പൂർണ്ണത'],
+['DP','ചിത്രരചന – പെൻസിൽ','Drawing – Pencil','I',1,4,60,'SJ JR SR','F M','വിഷയവുമായുള്ള ബന്ധം|സംവിധാനം|പ്രയോഗ സാമർത്ഥ്യം|പൂർണ്ണത'],
+['DW','ചിത്രരചന – ജലച്ചായം','Drawing – Water Colour','I',1,4,60,'SJ JR SR','F M','വിഷയവുമായുള്ള ബന്ധം|സംവിധാനം|പ്രയോഗ സാമർത്ഥ്യം|പൂർണ്ണത'],
+['FD','ഫാൻസി ഡ്രസ്സ്','Fancy Dress','I',0,0,4,'SJ JR SR','F M','വിഷയം|വേഷപ്പകർച്ച|അഭിനയം|അവതരണം'],
+['NN','നാടോടി നൃത്തം','Folk Dance','I',0,1,6,'SJ JR SR','F M','വേഷം|ഭാവപ്രകടനം|താളം|ചലനഭംഗി'],
+['TV','തിരുവാതിര','Thiruvathira','G',0,0,10,'SJ JR SR','F','വേഷത്തനിമ|ചലനം|താളം|ചുവട്'],
+['OP','ഒപ്പന','Oppana','G',0,0,10,'SJ JR SR','F M','ഇശൽ|താളം|ശ്രുതിലയം|അവതരണം'],
+['SK','സ്കിറ്റ്','Skit','G',0,1,10,'SJ JR SR','F M','പ്രമേയം|അഭിനയം|അവതരണം|ഭാഷാശുദ്ധി'],
+['SN','സംഘനൃത്തം','Group Dance','G',0,0,10,'SJ JR SR','F M','നർത്തകർ തമ്മിലുള്ള യോജിപ്പ്|ചലനം|വേഷവിധാനം|അവതരണം'],
+['SG','സംഘഗാനം','Group Song','G',0,2,8,'SJ JR SR','F M','ശ്രുതിലയം|താളം|ഗായകർ തമ്മിലുള്ള യോജിപ്പ്|സാഹിത്യ ശുദ്ധി'],
+['NP','നാടൻപാട്ട്','Folk Song','G',0,2,8,'SJ JR SR','F M','സാഹിത്യം|താളം|ഉച്ചാരണം|അംഗങ്ങളുടെ യോജിപ്പ്'],
+['CD','സിനിമാറ്റിക് ഡാൻസ്','Cinematic Dance','G',0,1,8,'SJ JR SR','F M','നർത്തകർ തമ്മിലുള്ള യോജിപ്പ്|ചലനം|വേഷവിധാനം|അവതരണം']
+].map(([id,ml,en,type,off,stage,dur,cats,g,cr])=>({id,ml,en,type,off:!!off,stage,day:DEFDAY[id]??-1,dur,cats:cats.split(' '),genders:g.split(' '),criteria:cr.split('|'),min:type==='G'?2:1,max:type==='G'?12:1}));
+
+function defaults(){return{
+ v:1,
+ settings:{festName:'Childrens Fest 2026-27',org1:'Women and Child Development Department',org2:'State Child Protection Society',
+  ageDate:'2026-12-01',maxInd:3,
+  cats:[{id:'SJ',name:'Sub Junior',min:6,max:10,letter:'A'},{id:'JR',name:'Junior',min:11,max:14,letter:'B'},{id:'SR',name:'Senior',min:15,max:18,letter:'C'}],
+  points:{ind:[5,3,1],grp:[3,2,1]},judgeMax:100,markMode:'criteria',
+  chestStyle:'alpha',chestStart:101,numGirls:101,numBoys:301,numTeams:601,
+  stages:['വേദി-1 സ്വരലയം','വേദി-2 താളലയം','വേദി-3 ഗാനലയം','വേദി-4 രംഗനാദം','വേദി-5 നാദലയം','വേദി-6 വർണ്ണലയം'],
+  days:[{label:'Day 1',start:'11:00',end:'19:00'},{label:'Day 2',start:'09:30',end:'19:00'},{label:'Day 3',start:'09:30',end:'17:00'}],
+  gap:15,changeover:5},
+ homes:structuredClone(HOMES),items:structuredClone(ITEMS),
+ children:[],teamChest:{},sched:{},unplaced:[],schedSig:'',order:{},marks:{},absent:{},judges:{},published:{}
+}}
+
+/* ---------------- state ---------------- */
+let S=load(),D=null;
+function load(){try{const x=JSON.parse(localStorage.getItem(LS));if(x&&x.v===1)return x}catch(e){}return defaults()}
+function persist(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){toast('Could not save in this browser: '+e.message)}}
+function save(){D=null;persist()}
+
+/* ---------------- helpers ---------------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const pad2=n=>String(n).padStart(2,'0');
+const toMin=s=>{const[h,m]=String(s||'0:0').split(':').map(Number);return(h||0)*60+(m||0)};
+const toHM=m=>{const h=Math.floor(m/60),mm=m%60;const ap=h>=12?'PM':'AM';return`${((h+11)%12)+1}:${pad2(mm)} ${ap}`};
+const ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const dmy=s=>s?s.split('-').reverse().join('/'):'';
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ncmp=(a,b)=>String(a||'~').localeCompare(String(b||'~'),undefined,{numeric:true});
+const ROMAN=['','I','II','III','IV','V'];
+const item=id=>S.items.find(i=>i.id===id);
+const home=id=>S.homes.find(h=>h.id===id);
+const cat=id=>S.settings.cats.find(c=>c.id===id);
+const catName=id=>cat(id)?.name||id;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),3200)}
+function ageOn(dob){const b=new Date(dob+'T00:00'),r=new Date(S.settings.ageDate+'T00:00');if(!dob||isNaN(b))return null;let a=r.getFullYear()-b.getFullYear();if(r.getMonth()<b.getMonth()||(r.getMonth()===b.getMonth()&&r.getDate()<b.getDate()))a--;return a}
+function catOfAge(a){if(a==null)return null;return S.settings.cats.find(c=>a>=+c.min&&a<=+c.max)?.id||null}
+const childCat=ch=>catOfAge(ageOn(ch.dob));
+const gTag=g=>`<span class="tag ${g==='F'?'g':'b'}">${GEN[g]||''}</span>`;
+function download(name,text,type='text/plain'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+const csv=rows=>'﻿'+rows.map(r=>r.map(v=>{v=String(v??'');return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\n');
+
+/* ---------------- derived data: teams & competitions ---------------- */
+function derived(){
+ if(D)return D;
+ const childMap=Object.fromEntries(S.children.map(c=>[c.id,c]));
+ const teamMap={};
+ for(const ch of S.children){const c=childCat(ch);if(!c)continue;for(const i of ch.grp){const k=`T:${i}:${c}:${ch.g}:${ch.home}`;(teamMap[k]??={key:k,item:i,cat:c,g:ch.g,home:ch.home,members:[]}).members.push(ch.id)}}
+ const evMap={},all=[];
+ for(const it of S.items)for(const c of S.settings.cats){if(!it.cats.includes(c.id))continue;for(const g of['F','M']){if(!it.genders.includes(g))continue;const e={id:`${it.id}-${c.id}-${g}`,item:it.id,cat:c.id,g,entries:[]};evMap[e.id]=e;all.push(e)}}
+ for(const ch of S.children){const c=childCat(ch);if(!c)continue;for(const i of ch.ind){const e=evMap[`${i}-${c}-${ch.g}`];if(e)e.entries.push(ch.id)}}
+ const teams=Object.values(teamMap);
+ for(const t of teams){const e=evMap[`${t.item}-${t.cat}-${t.g}`];if(e)e.entries.push(t.key)}
+ const events=all.filter(e=>e.entries.length);
+ D={childMap,teamMap,teams,events,evMap:Object.fromEntries(events.map(e=>[e.id,e]))};
+ return D;
+}
+function entry(key){
+ const d=derived();
+ if(key.startsWith('T:')){const t=d.teamMap[key];if(!t)return{chest:S.teamChest[key]||'',name:'(team removed)',home:'',team:true};const it=item(t.item);
+  return{chest:S.teamChest[key]||'',name:`${it.en} team (${t.members.length})`,members:t.members.map(id=>d.childMap[id]?.name).join(', '),home:t.home,team:true}}
+ const c=d.childMap[key];return c?{chest:c.chest||'',name:c.name,home:c.home}:{chest:'',name:'(removed)',home:''};
+}
+const parts=key=>key.startsWith('T:')?(derived().teamMap[key]?.members||[]):[key];
+const evLabel=e=>{const it=item(e.item);return`${it.ml} (${it.en}) · ${catName(e.cat)} ${GEN[e.g]}`};
+const evTitle=e=>`${catName(e.cat)} ${GEN[e.g]} ${item(e.item).en}`.toUpperCase();
+const catOrder=id=>S.settings.cats.findIndex(c=>c.id===id);
+const byCatG=(a,b)=>catOrder(a.cat)-catOrder(b.cat)||(a.g===b.g?0:a.g==='F'?-1:1);
+function order(e){
+ const cur=S.order[e.id]||[],set=new Set(e.entries);
+ let o=cur.filter(k=>set.has(k));o=o.concat(shuffle(e.entries.filter(k=>!o.includes(k))));
+ if(o.length!==cur.length||o.some((k,i)=>k!==cur[i])){S.order[e.id]=o;persist()}
+ return o;
+}
+const sig=()=>derived().events.map(e=>e.id+':'+e.entries.length).join('|');
+
+/* ---------------- validation ---------------- */
+function validateChild(ch){
+ const er=[],st=S.settings;
+ if(!ch.home)er.push('Select the Children\'s Home.');
+ if(!ch.name.trim())er.push('Enter the child\'s name.');
+ if(!ch.g)er.push('Select gender.');
+ const a=ageOn(ch.dob),c=catOfAge(a);
+ if(!ch.dob)er.push('Enter date of birth.');else if(!c)er.push(`Age ${a} on ${dmy(st.ageDate)} is outside all age categories – not eligible.`);
+ if(ch.ind.length>st.maxInd)er.push(`Maximum ${st.maxInd} individual items.`);
+ if(!ch.ind.length&&!ch.grp.length)er.push('Select at least one item.');
+ for(const id of[...ch.ind,...ch.grp]){const it=item(id);if(!it)continue;if(c&&!it.cats.includes(c))er.push(`${it.ml} is not held for ${catName(c)}.`);if(ch.g&&!it.genders.includes(ch.g))er.push(`${it.ml} is only for ${it.genders.map(g=>GEN[g]).join('/')}.`)}
+ if(c)for(const id of ch.ind){const o=S.children.find(x=>x.id!==ch.id&&x.home===ch.home&&x.g===ch.g&&childCat(x)===c&&x.ind.includes(id));if(o)er.push(`${item(id).ml}: ${o.name} from this home is already entered in ${catName(c)} ${GEN[ch.g]} (one child per home per item).`)}
+ return er;
+}
+
+/* ---------------- chest numbers ---------------- */
+function assignChest(all){
+ const st=S.settings,d=derived();
+ if(all){S.children.forEach(c=>c.chest=null);S.teamChest={}}
+ const live=new Set(d.teams.map(t=>t.key));for(const k of Object.keys(S.teamChest))if(!live.has(k))delete S.teamChest[k];
+ const used=new Set([...S.children.map(c=>c.chest),...Object.values(S.teamChest)].filter(Boolean));
+ const take=(fmt,n)=>{while(used.has(fmt(n)))n++;used.add(fmt(n));return[fmt(n),n+1]};
+ let made=0;
+ if(st.chestStyle==='alpha'){
+  for(const c of st.cats){let n=+st.chestStart||101;for(const ch of shuffle(S.children.filter(x=>!x.chest&&childCat(x)===c.id))){[ch.chest,n]=take(k=>c.letter+k,n);made++}}
+  for(const it of S.items.filter(i=>i.type==='G')){let n=1;for(const t of shuffle(d.teams.filter(t=>t.item===it.id&&!S.teamChest[t.key]))){[S.teamChest[t.key],n]=take(k=>'G'+it.id+pad2(k),n);made++}}
+ }else{
+  const hi=id=>S.homes.findIndex(h=>h.id===id);
+  for(const[g,start]of[['F',st.numGirls],['M',st.numBoys]]){let n=+start;for(const ch of S.children.filter(x=>!x.chest&&x.g===g&&childCat(x)).sort((a,b)=>hi(a.home)-hi(b.home))){[ch.chest,n]=take(k=>String(k),n);made++}}
+  let n=+st.numTeams;const io=id=>S.items.findIndex(i=>i.id===id);
+  for(const t of d.teams.filter(t=>!S.teamChest[t.key]).sort((a,b)=>io(a.item)-io(b.item)||(a.g===b.g?0:a.g==='F'?-1:1)||catOrder(a.cat)-catOrder(b.cat)||hi(a.home)-hi(b.home))){[S.teamChest[t.key],n]=take(k=>String(k),n);made++}
+ }
+ save();return made;
+}
+
+/* ---------------- scheduler ---------------- */
+function evDur(e){const it=item(e.item);return it.off?+it.dur:e.entries.length*(+it.dur)+(+S.settings.changeover||0)}
+function runScheduler(){
+ const st=S.settings,d=derived(),days=st.days,ns=st.stages.length,gap=+st.gap||0;
+ const sb=st.stages.map(()=>days.map(()=>[])),pb={},out={},unplaced=[];
+ const P=e=>e.entries.flatMap(parts);
+ const mark=(es,slot,dur)=>{sb[slot.stage][slot.day].push([slot.start,slot.start+dur]);for(const e of es){for(const p of P(e))(pb[p]??=[]).push([slot.day,slot.start,slot.start+dur]);out[e.id]={stage:slot.stage,day:slot.day,start:slot.start,end:slot.start+dur,locked:!!slot.locked}}};
+ const conflict=(ps,s,dy,t,dur)=>{let push=null;const end=t+dur;for(const[a,b]of sb[s][dy])if(t<b&&a<end)push=Math.max(push??0,b);for(const p of ps)for(const[dd,a,b]of pb[p]||[])if(dd===dy&&t<b+gap&&a-gap<end)push=Math.max(push??0,b+gap);return push};
+ const place=(ps,s,dur,pref)=>{const p0=pref>=0&&pref<days.length?pref:0;const seq=[...days.keys()].sort((a,b)=>(a<p0)-(b<p0)||a-b);for(const dy of seq){let t=toMin(days[dy].start);const E=toMin(days[dy].end);for(let g=0;g<2000;g++){const p=conflict(ps,s,dy,t,dur);if(p===null)break;t=p}if(t+dur<=E&&conflict(ps,s,dy,t,dur)===null)return{stage:s,day:dy,start:t}}return null};
+ for(const e of d.events){const o=S.sched[e.id];if(o&&o.locked&&o.stage<ns&&o.day<days.length)mark([e],{...o},evDur(e))}
+ const blocks=[];
+ for(const it of S.items){const es=d.events.filter(e=>e.item===it.id&&!out[e.id]).sort(byCatG);if(es.length)blocks.push({it,es,load:it.off?+it.dur:es.reduce((a,e)=>a+evDur(e),0)})}
+ blocks.sort((a,b)=>b.load-a.load);
+ const loads=st.stages.map(()=>0);
+ for(const b of blocks){
+  let s=+b.it.stage;if(!(s>=0&&s<ns))s=loads.indexOf(Math.min(...loads));
+  const pd=+(b.it.day??-1);
+  if(b.it.off){const dur=+b.it.dur,slot=place(b.es.flatMap(P),s,dur,pd);if(slot){mark(b.es,slot,dur);loads[s]+=dur}else unplaced.push(...b.es.map(e=>e.id));continue}
+  for(const e of b.es){const dur=evDur(e),slot=place(P(e),s,dur,pd);if(slot){mark([e],slot,dur);loads[s]+=dur}else unplaced.push(e.id)}
+ }
+ S.sched=out;S.unplaced=unplaced;S.schedSig=sig();
+ for(const e of d.events)order(e);
+ save();
+ return{placed:Object.keys(out).length,unplaced:unplaced.length};
+}
+function clashes(){
+ const d=derived(),out=[],pl=d.events.filter(e=>S.sched[e.id]);
+ const ps=Object.fromEntries(pl.map(e=>[e.id,new Set(e.entries.flatMap(parts))]));
+ for(let i=0;i<pl.length;i++)for(let j=i+1;j<pl.length;j++){
+  const a=pl[i],b=pl[j],x=S.sched[a.id],y=S.sched[b.id];
+  if(x.day!==y.day||!(x.start<y.end&&y.start<x.end))continue;
+  const sameBlock=a.item===b.item&&item(a.item).off&&x.start===y.start&&x.stage===y.stage;
+  if(x.stage===y.stage&&!sameBlock)out.push(`${S.settings.stages[x.stage]}: ${evLabel(a)} overlaps ${evLabel(b)}`);
+  let n=0;for(const p of ps[b.id])if(ps[a.id].has(p))n++;
+  if(n)out.push(`${n} child${n>1?'ren':''} in both ${evLabel(a)} and ${evLabel(b)} at the same time`);
+ }
+ return out;
+}
+
+/* ---------------- marks & results ---------------- */
+const nCrit=it=>S.settings.markMode==='total'?1:it.criteria.length;
+const cMax=it=>+(S.settings.judgeMax/nCrit(it)).toFixed(2);
+function jTotal(eId,key,j,it){const m=S.marks[eId]?.[key]?.[j]||[];let s=0;for(let c=0;c<nCrit(it);c++){const v=m[c];if(v===''||v==null||isNaN(+v))return null;s+=+v}return s}
+function total(eId,key,it){let s=0;for(let j=0;j<NJ;j++){const t=jTotal(eId,key,j,it);if(t===null)return null;s+=t}return s}
+function partial(eId,key,it){let s=0,any=false;for(let j=0;j<NJ;j++){const t=jTotal(eId,key,j,it);if(t!==null){s+=t;any=true}}return any?s:null}
+const isAbs=(eId,key)=>!!S.absent[eId]?.[key];
+function ranking(e){
+ const it=item(e.item);
+ const rows=e.entries.filter(k=>!isAbs(e.id,k)).map(k=>({key:k,total:total(e.id,k,it)})).filter(r=>r.total!==null).sort((a,b)=>b.total-a.total);
+ let pos=0,prev=null;for(const r of rows){if(r.total!==prev){pos++;prev=r.total}r.pos=pos}
+ return rows;
+}
+function complete(e){const it=item(e.item);return e.entries.every(k=>isAbs(e.id,k)||total(e.id,k,it)!==null)}
+function standings(){
+ const d=derived(),dist={},hm={};
+ for(const ch of S.children){const h=home(ch.home);if(!h)continue;hm[h.id]??={k:h.id,pts:0,m:[0,0,0]};dist[h.district]??={k:h.district,pts:0,m:[0,0,0]}}
+ const add=(o,k,pos,pts)=>{const r=(o[k]??={k,pts:0,m:[0,0,0]});r.pts+=pts;r.m[pos-1]++};
+ for(const e of d.events){if(!S.published[e.id])continue;const tbl=item(e.item).type==='I'?S.settings.points.ind:S.settings.points.grp;
+  for(const r of ranking(e)){if(r.pos>3)break;const h=entry(r.key).home,pts=+tbl[r.pos-1]||0;add(hm,h,r.pos,pts);add(dist,home(h)?.district||'Unknown',r.pos,pts)}}
+ const srt=o=>{const a=Object.values(o).sort((a,b)=>b.pts-a.pts||b.m[0]-a.m[0]||b.m[1]-a.m[1]||b.m[2]-a.m[2]);let p=0,prev=null;for(const r of a){const s=[r.pts,...r.m].join();if(s!==prev){p++;prev=s}r.rank=p}return a};
+ return{dist:srt(dist),home:srt(hm)};
+}
+
+/* ---------------- printing ---------------- */
+function ph(title,extra=''){const s=S.settings;return`<div class="ph"><div>${esc(s.org1)}</div><div>${esc(s.org2)}</div><div><b>${esc(s.festName.toUpperCase())}</b></div><h2>${esc(title)}</h2>${extra}</div>`}
+function doPrint(html){$('#print').innerHTML=html;setTimeout(()=>window.print(),50)}
+function resultHTML(e,pb){
+ const it=item(e.item),rows=ranking(e).filter(r=>r.pos<=3);
+ return`<div class="${pb?'pb':''}">${ph(evTitle(e),`<div>${esc(it.ml)}</div>`)}<table><tr><th>SL.NO</th><th>CHEST NUMBER</th><th>NAME OF INSTITUTION</th><th>NAME OF PARTICIPANT</th><th>TOTAL MARKS</th><th>POSITION</th></tr>${rows.map((r,i)=>{const x=entry(r.key);return`<tr><td>${i+1}</td><td>${esc(x.chest)}</td><td>${esc(home(x.home)?.name)}</td><td>${esc(x.team?x.members:x.name)}</td><td>${r.total}</td><td>${ROMAN[r.pos]}</td></tr>`}).join('')}</table></div>`;
+}
+
+/* ---------------- views ---------------- */
+let view='dashboard',editId=null,form=null,regQ='',regHome='',schedDay=0,selEv=null,judgeEv='',curJ=0,resItem='';
+const V={};
+
+V.dashboard=()=>{
+ const d=derived(),ch=S.children,st=S.settings;
+ const nInd=ch.reduce((a,c)=>a+c.ind.length,0),homes=new Set(ch.map(c=>c.home));
+ const pub=d.events.filter(e=>S.published[e.id]).length;
+ const byItem=S.items.map(it=>({it,n:d.events.filter(e=>e.item===it.id).reduce((a,e)=>a+e.entries.length,0)})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
+ const mx=Math.max(1,...byItem.map(x=>x.n));
+ const dist={};for(const c of ch){const h=home(c.home);if(!h)continue;const r=dist[h.district]??={homes:new Set(),kids:0,ind:0,F:0,M:0};r.homes.add(h.id);r.kids++;r.ind+=c.ind.length;r[c.g]++}
+ const tdist={};for(const t of d.teams){const k=home(t.home)?.district;tdist[k]=(tdist[k]||0)+1}
+ const cg=st.cats.map(c=>({c,F:ch.filter(x=>x.g==='F'&&childCat(x)===c.id).length,M:ch.filter(x=>x.g==='M'&&childCat(x)===c.id).length}));
+ return`<h2>Fest at a glance</h2><p class="sub">${ch.length?`${ch.length} children from ${homes.size} homes are registered for ${d.events.length} competitions.`:'No registrations yet. Add children in Registration, or load demo data from Setup.'}</p>
+ ${ch.length?'':`<div class="note">For a quick demonstration: <button class="sm" data-act="demo">Load demo data</button> adds about 250 sample children (made-up names) across all homes.</div>`}
+ <div class="kpis">
+  <div class="kpi hi"><b>${ch.length}</b><span>Children registered</span></div>
+  <div class="kpi"><b>${ch.filter(c=>c.g==='F').length} / ${ch.filter(c=>c.g==='M').length}</b><span>Girls / Boys</span></div>
+  <div class="kpi"><b>${homes.size}</b><span>Homes taking part</span></div>
+  <div class="kpi"><b>${nInd}</b><span>Individual entries</span></div>
+  <div class="kpi"><b>${d.teams.length}</b><span>Group teams</span></div>
+  <div class="kpi"><b>${d.events.length}</b><span>Competitions (item × category × gender)</span></div>
+  <div class="kpi"><b>${pub}</b><span>Results published</span></div>
+ </div>
+ <div class="grid">
+  <div class="card"><h3>Entries by item</h3>${byItem.map(x=>`<div class="bar"><span class="ml">${esc(x.it.ml)}</span><i style="width:${x.n/mx*100}%"></i><span class="n">${x.n}</span></div>`).join('')||'<p class="mut">Nothing yet.</p>'}</div>
+  <div>
+   <div class="card"><h3>Age category × gender</h3><table><tr><th>Category</th><th>Ages</th><th class="n">Girls</th><th class="n">Boys</th><th class="n">Total</th></tr>${cg.map(r=>`<tr><td>${esc(r.c.name)}</td><td>${r.c.min}–${r.c.max}</td><td class="n">${r.F}</td><td class="n">${r.M}</td><td class="n"><b>${r.F+r.M}</b></td></tr>`).join('')}</table><p class="small mut">Age as on ${dmy(st.ageDate)}.</p></div>
+   <div class="card"><h3>District-wise registration</h3><div class="scroll"><table><tr><th>District</th><th class="n">Homes</th><th class="n">Children</th><th class="n">Indiv. entries</th><th class="n">Teams</th></tr>${DISTRICTS.filter(k=>dist[k]).map(k=>`<tr><td>${k}</td><td class="n">${dist[k].homes.size}</td><td class="n">${dist[k].kids}</td><td class="n">${dist[k].ind}</td><td class="n">${tdist[k]||0}</td></tr>`).join('')||'<tr><td colspan="5" class="mut">No data</td></tr>'}</table></div></div>
+  </div>
+ </div>`;
+};
+
+function blankForm(){const last=S.children.at(-1);return{id:null,home:last?.home||'',contact:last?.contact||'',phone:last?.phone||'',name:'',dob:'',g:last?home(last.home)?.g!=='X'?last.g:'':'',ind:[],grp:[]}}
+V.register=()=>{
+ if(!form)form=blankForm();
+ const st=S.settings,list=S.children.filter(c=>(!regHome||c.home===regHome)&&(!regQ||(c.name+' '+(c.chest||'')).toLowerCase().includes(regQ.toLowerCase())));
+ return`<h2>Registration</h2><p class="sub">One entry per child. Age category is worked out from date of birth (as on ${dmy(st.ageDate)}). Up to ${st.maxInd} individual items; any number of group items.</p>
+ <div class="card" id="regForm">${formHTML()}</div>
+ <div class="card"><div class="row" style="margin-bottom:10px"><label class="f">Search name or chest no.<input id="regQ" value="${esc(regQ)}" placeholder="Type to search"></label><label class="f">Children's Home<select id="regHome"><option value="">All homes</option>${S.homes.map(h=>`<option value="${h.id}" ${h.id===regHome?'selected':''}>${esc(h.name)}</option>`).join('')}</select></label><div class="fit btns"><button class="ghost" data-act="csvChildren">Export CSV</button></div></div>
+ <p class="small mut">${list.length} of ${S.children.length} children</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Chest</th><th>Name</th><th>Home</th><th>Category</th><th>Individual items</th><th>Group items</th><th></th></tr></thead><tbody>
+ ${list.slice(0,300).map(c=>{const k=childCat(c);return`<tr><td class="chest">${esc(c.chest||'–')}</td><td><b>${esc(c.name)}</b><br><span class="small mut">${dmy(c.dob)} · age ${ageOn(c.dob)}</span></td><td class="small">${esc(home(c.home)?.name)}</td><td>${esc(catName(k))} ${gTag(c.g)}</td><td class="small ml">${c.ind.map(i=>esc(item(i)?.ml)).join(', ')}</td><td class="small ml">${c.grp.map(i=>esc(item(i)?.ml)).join(', ')}</td><td><div class="btns"><button class="sm ghost" data-act="edit" data-id="${c.id}">Edit</button><button class="sm warn" data-act="del" data-id="${c.id}" data-confirm>Delete</button></div></td></tr>`}).join('')}
+ </tbody></table></div>${list.length>300?'<p class="small mut">Showing first 300. Use search or the home filter.</p>':''}</div>`;
+};
+function formHTML(){
+ const f=form,st=S.settings,a=ageOn(f.dob),c=catOfAge(a),hm=home(f.home);
+ const taken=new Set(c?S.children.filter(x=>x.id!==f.id&&x.home===f.home&&x.g===f.g&&childCat(x)===c).flatMap(x=>x.ind):[]);
+ const box=(it,arr,kind)=>{const on=arr.includes(it.id);const ok=(!c||it.cats.includes(c))&&(!f.g||it.genders.includes(f.g));const full=kind==='ind'&&!on&&f.ind.length>=st.maxInd;const tk=kind==='ind'&&taken.has(it.id);const dis=!on&&(!ok||full||tk);
+  return`<label class="chk ${on?'on':''} ${dis?'dis':''}" title="${tk?'Another child from this home already has this item':!ok?'Not held for this category/gender':''}"><input type="checkbox" data-fi="${kind}" value="${it.id}" ${on?'checked':''} ${dis?'disabled':''}><span class="ml">${esc(it.ml)}</span>${tk?'<span class="tag y">taken</span>':''}</label>`};
+ const er=f._err||[];
+ return`<h3>${f.id?'Edit child':'Add a child'}</h3>
+ <div class="row"><label class="f" style="flex:2 1 320px">Children's Home<select id="f_home"><option value="">Select…</option>${S.homes.map(h=>`<option value="${h.id}" ${h.id===f.home?'selected':''}>${esc(h.name)}</option>`).join('')}</select></label><label class="f">District<input value="${esc(hm?.district||'')}" disabled></label></div>
+ <div class="row" style="margin-top:10px"><label class="f">Contact person<input id="f_contact" value="${esc(f.contact)}"></label><label class="f">Contact phone<input id="f_phone" inputmode="tel" value="${esc(f.phone)}"></label></div>
+ <div class="row" style="margin-top:10px"><label class="f" style="flex:2 1 260px">Child's name<input id="f_name" value="${esc(f.name)}" autocomplete="off"></label><label class="f">Date of birth<input id="f_dob" type="date" value="${esc(f.dob)}"></label><label class="f">Gender<select id="f_g"><option value="">Select…</option><option value="F" ${f.g==='F'?'selected':''}>Female</option><option value="M" ${f.g==='M'?'selected':''}>Male</option></select></label><label class="f">Age / category<input value="${a==null?'':`${a} yrs · ${c?catName(c):'Not eligible'}`}" disabled></label></div>
+ <p style="margin:14px 0 6px"><b>Individual items</b> <span class="small mut">(${f.ind.length}/${st.maxInd})</span></p><div class="chips">${S.items.filter(i=>i.type==='I').map(it=>box(it,f.ind,'ind')).join('')}</div>
+ <p style="margin:14px 0 6px"><b>Group items</b> <span class="small mut">– the home's team is formed from all its children who tick the same item, category and gender</span></p><div class="chips">${S.items.filter(i=>i.type==='G').map(it=>box(it,f.grp,'grp')).join('')}</div>
+ ${er.length?`<div class="err">${er.map(esc).join('<br>')}</div>`:''}
+ <div class="btns" style="margin-top:14px"><button data-act="saveChild">${f.id?'Update child':'Save child'}</button>${f.id?'<button class="ghost" data-act="cancelEdit">Cancel</button>':'<button class="ghost" data-act="clearForm">Clear</button>'}</div>`;
+}
+function syncForm(){const g=id=>$('#'+id);if(!g('f_name'))return;form.home=g('f_home').value;form.contact=g('f_contact').value;form.phone=g('f_phone').value;form.name=g('f_name').value;form.dob=g('f_dob').value;form.g=g('f_g').value}
+function redrawForm(focusId){const a=document.activeElement?.id;$('#regForm').innerHTML=formHTML();const el=$('#'+(focusId||a));if(el)el.focus()}
+
+V.chest=()=>{
+ const d=derived(),st=S.settings,missing=S.children.filter(c=>!c.chest).length+d.teams.filter(t=>!S.teamChest[t.key]).length;
+ const kids=[...S.children].sort((a,b)=>ncmp(a.chest,b.chest));
+ const teams=[...d.teams].sort((a,b)=>ncmp(S.teamChest[a.key],S.teamChest[b.key]));
+ const fmt=st.chestStyle==='alpha'?`Individual: category letter + number (${st.cats.map(c=>`${c.letter}${st.chestStart}… = ${c.name}`).join(', ')}), one number per child for all items, shuffled so it does not reveal the home. Group team: G + item code + number (e.g. GOP03).`:`Numeric, last-year style: girls from ${st.numGirls}, boys from ${st.numBoys}, group teams from ${st.numTeams}, numbered home by home.`;
+ return`<h2>Chest numbers</h2><p class="sub">${esc(fmt)} Change the style in Setup.</p>
+ <div class="card"><div class="btns"><button data-act="assign">${missing?`Assign ${missing} new number${missing>1?'s':''}`:'All numbers assigned'}</button><button class="warn" data-act="reassign" data-confirm>Re-number everyone</button><button class="ghost" data-act="printChest">Print home-wise list</button><button class="ghost" data-act="printBadges">Print chest cards</button><button class="ghost" data-act="csvChest">Export CSV</button></div>
+ ${missing?`<div class="note">${missing} child/team${missing>1?'s':''} without a chest number. Already-issued numbers never change when you assign new ones.</div>`:S.children.length?'<div class="okbox">Every child and team has a chest number.</div>':''}</div>
+ <div class="grid">
+ <div class="card"><h3>Individual (${kids.length})</h3><div class="scroll"><table><tr><th>Chest</th><th>Name</th><th>Category</th><th>Home</th></tr>${kids.slice(0,400).map(c=>`<tr><td class="chest">${esc(c.chest||'–')}</td><td>${esc(c.name)}</td><td>${esc(catName(childCat(c)))} ${gTag(c.g)}</td><td class="small">${esc(home(c.home)?.name)}</td></tr>`).join('')}</table></div></div>
+ <div class="card"><h3>Group teams (${teams.length})</h3><div class="scroll"><table><tr><th>Chest</th><th>Item</th><th>Category</th><th>Home</th><th class="n">Members</th></tr>${teams.map(t=>{const it=item(t.item),bad=t.members.length<it.min||t.members.length>it.max;return`<tr><td class="chest">${esc(S.teamChest[t.key]||'–')}</td><td class="ml">${esc(it.ml)}</td><td>${esc(catName(t.cat))} ${gTag(t.g)}</td><td class="small">${esc(home(t.home)?.name)}</td><td class="n">${t.members.length}${bad?` <span class="tag y" title="Allowed ${it.min}–${it.max}">check size</span>`:''}</td></tr>`}).join('')}</table></div></div>
+ </div>`;
+};
+
+V.schedule=()=>{
+ const d=derived(),st=S.settings,has=Object.keys(S.sched).length,stale=has&&S.schedSig!==sig();
+ const cl=has?clashes():[],un=(S.unplaced||[]).filter(id=>d.evMap[id]),notSched=d.events.filter(e=>!S.sched[e.id]&&!un.includes(e.id));
+ if(schedDay>=st.days.length)schedDay=0;
+ const evs=d.events.filter(e=>S.sched[e.id]?.day===schedDay);
+ const sel=selEv&&d.evMap[selEv],ss=sel&&S.sched[selEv];
+ const stageEnd=st.stages.map((_,i)=>Math.max(0,...evs.filter(e=>S.sched[e.id].stage===i).map(e=>S.sched[e.id].end)));
+ return`<h2>Stage &amp; schedule</h2><p class="sub">Built from the registrations: each item stays on its stage and preferred day (set in Setup; a full day spills over to the next), all its categories run back to back, and no child is booked in two places within ${st.gap} minutes. Off-stage items (writing, drawing, clay) run all categories together.</p>
+ <div class="card"><div class="btns"><button data-act="sched">${has?'Rebuild schedule':'Build schedule'}</button><button class="ghost" data-act="printTT" ${has?'':'disabled'}>Print timetable</button><button class="ghost" data-act="printOrder" ${has?'':'disabled'}>Print performance order</button><button class="ghost" data-act="csvSched" ${has?'':'disabled'}>Export CSV</button></div>
+ ${!d.events.length?'<div class="note">No competitions yet – register children first.</div>':''}
+ ${stale?'<div class="note">Registrations changed after the schedule was built. Rebuild to include them (locked events keep their slot).</div>':''}
+ ${un.length?`<div class="err"><b>${un.length} competition${un.length>1?'s':''} did not fit</b> in the fest days: ${un.map(id=>esc(evLabel(d.evMap[id]))).join('; ')}. Add a stage, lengthen the days, or move items to another stage in Setup.</div>`:''}
+ ${has&&notSched.length?`<div class="note">${notSched.length} new competition(s) not yet scheduled.</div>`:''}
+ ${cl.length?`<div class="err"><b>Clashes after manual changes:</b><br>${cl.slice(0,12).map(esc).join('<br>')}</div>`:has?'<div class="okbox">No stage overlaps and no child clashes.</div>':''}
+ </div>
+ ${sel&&ss?`<div class="card" id="evEdit"><h3 class="ml">${esc(evLabel(sel))}</h3><p class="small mut">${sel.entries.length} entr${sel.entries.length>1?'ies':'y'} · ${evDur(sel)} min · ${ss.locked?'locked (kept when rebuilding)':'automatic'}</p>
+  <div class="row"><label class="f">Stage<select id="e_stage">${st.stages.map((s,i)=>`<option value="${i}" ${i===ss.stage?'selected':''}>${esc(s)}</option>`).join('')}</select></label><label class="f">Day<select id="e_day">${st.days.map((x,i)=>`<option value="${i}" ${i===ss.day?'selected':''}>${esc(x.label)}</option>`).join('')}</select></label><label class="f">Start time<input id="e_start" type="time" value="${pad2(Math.floor(ss.start/60))}:${pad2(ss.start%60)}"></label>
+  <div class="fit btns"><button data-act="moveEv">Move &amp; lock</button>${ss.locked?'<button class="ghost" data-act="unlockEv">Unlock</button>':''}<button class="ghost" data-act="redraw">Redraw lots</button><button class="ghost" data-act="closeEv">Close</button></div></div>
+  <p class="small" style="margin-top:10px"><b>Performance order:</b> ${order(sel).map((k,i)=>`${i+1}. <span class="chest">${esc(entry(k).chest||'?')}</span>`).join(' &nbsp; ')}</p></div>`:''}
+ ${has?`<div class="tabs">${st.days.map((x,i)=>`<button data-act="day" data-i="${i}" class="${i===schedDay?'on':''}">${esc(x.label)} · ${d.events.filter(e=>S.sched[e.id]?.day===i).length} events</button>`).join('')}</div>
+ <div class="stages">${st.stages.map((s,i)=>{const list=evs.filter(e=>S.sched[e.id].stage===i).sort((a,b)=>S.sched[a.id].start-S.sched[b.id].start);return`<div class="stg"><h4><span>${esc(s)}</span><span class="small">${stageEnd[i]?'ends '+toHM(stageEnd[i]):'free'}</span></h4>${list.map(e=>{const x=S.sched[e.id];return`<button class="ev ${e.id===selEv?'sel':''}" data-act="pickEv" data-id="${e.id}"><span class="t">${toHM(x.start)} – ${toHM(x.end)}</span>${x.locked?' <span class="tag y">locked</span>':''}${S.published[e.id]?' <span class="tag ok">result</span>':''}<br><b class="ml">${esc(item(e.item).ml)}</b> <span class="small">${esc(catName(e.cat))} ${GEN[e.g]} · ${e.entries.length}</span></button>`}).join('')||'<p class="small mut" style="padding:8px 12px;margin:0">Nothing this day</p>'}</div>`}).join('')}</div>`:''}`;
+};
+
+V.judging=()=>{
+ const d=derived(),st=S.settings;
+ const evs=[...d.events].sort((a,b)=>{const x=S.sched[a.id],y=S.sched[b.id];if(!x||!y)return x?-1:y?1:0;return x.day-y.day||x.stage-y.stage||x.start-y.start});
+ if(!d.evMap[judgeEv])judgeEv=evs[0]?.id||'';
+ const e=d.evMap[judgeEv];
+ if(!e)return`<h2>Judging</h2><p class="sub">No competitions yet.</p>`;
+ const it=item(e.item),x=S.sched[e.id],o=order(e),n=nCrit(it),mx=cMax(it),pub=!!S.published[e.id];
+ const J=S.judges[it.id]||[];const rk=Object.fromEntries(ranking(e).map(r=>[r.key,r.pos]));
+ const noChest=o.some(k=>!entry(k).chest);
+ const crits=st.markMode==='total'?['Marks']:it.criteria;
+ const done=o.filter(k=>isAbs(e.id,k)||jTotal(e.id,k,curJ,it)!==null).length;
+ return`<h2>Judging &amp; mark entry</h2><p class="sub">Each of the ${NJ} judges marks out of ${st.judgeMax}${st.markMode==='total'?'':` (${n} criteria × ${mx})`}; the competition total is out of ${st.judgeMax*NJ}. Entries appear by chest number only, in performance order.</p>
+ <div class="card"><div class="row"><label class="f" style="flex:3 1 360px">Competition<select id="judgeEv">${evs.map(v=>{const s=S.sched[v.id];return`<option value="${v.id}" ${v.id===judgeEv?'selected':''}>${s?`${esc(st.days[s.day]?.label)} · ${esc(st.stages[s.stage])} · ${toHM(s.start)} — `:'Unscheduled — '}${esc(evLabel(v))}${S.published[v.id]?' ✓':''}</option>`}).join('')}</select></label></div>
+ <p class="small mut" style="margin:8px 0 0">${x?`${esc(st.days[x.day]?.label)}, ${esc(st.stages[x.stage])}, ${toHM(x.start)}–${toHM(x.end)} · `:''}${o.length} entries · ${pub?'<span class="tag ok">Result published</span>':'<span class="tag y">Not published</span>'}</p>
+ <div class="row" style="margin-top:12px">${[0,1,2].map(j=>`<label class="f">Judge ${j+1} name (${esc(it.en)})<input data-judge="${j}" value="${esc(J[j]||'')}" ${pub?'disabled':''}></label>`).join('')}</div></div>
+ ${noChest?'<div class="note">Some entries have no chest number yet – assign them in Chest numbers.</div>':''}
+ <div class="card"><div class="tabs">${[0,1,2].map(j=>`<button data-act="judge" data-i="${j}" class="${j===curJ?'on':''}">Judge ${j+1}${J[j]?' · '+esc(J[j]):''}</button>`).join('')}</div>
+ <p class="small mut">Entering Judge ${curJ+1}'s sheet: ${done}/${o.length} done.</p>
+ <div class="scroll"><table><tr><th>#</th><th>Chest</th><th>Absent</th>${crits.map(c=>`<th class="ml">${esc(c)}<br><span class="mut">/${mx}</span></th>`).join('')}<th class="n">Judge ${curJ+1}</th><th class="n">All judges</th><th>Position</th></tr>
+ ${o.map((k,i)=>{const ab=isAbs(e.id,k),m=S.marks[e.id]?.[k]?.[curJ]||[];return`<tr class="${ab?'abs':''}" id="r_${i}"><td>${i+1}</td><td class="chest">${esc(entry(k).chest||'?')}</td><td><input type="checkbox" data-abs="${k}" ${ab?'checked':''} ${pub?'disabled':''} aria-label="Absent"></td>${crits.map((_,c)=>`<td><input class="mk" type="number" inputmode="decimal" min="0" max="${mx}" step="0.5" data-mk="${k}|${c}" value="${m[c]??''}" ${ab||pub?'disabled':''} aria-label="Mark"></td>`).join('')}<td class="n" data-jt="${k}">${jTotal(e.id,k,curJ,it)??'–'}</td><td class="n" data-gt="${k}"><b>${total(e.id,k,it)??(partial(e.id,k,it)!=null?partial(e.id,k,it)+'…':'–')}</b></td><td class="pos" data-rk="${k}">${rk[k]&&rk[k]<=3?`<span class="pos${rk[k]}">${ROMAN[rk[k]]}</span>`:''}</td></tr>`}).join('')}
+ </table></div>
+ <div class="btns" style="margin-top:14px">${pub?'<button class="warn" data-act="unpublish">Unpublish to correct marks</button>':'<button data-act="publish">Publish result</button>'}<button class="ghost" data-act="printSheets">Print blank score sheets</button><button class="ghost" data-act="printResult" ${pub?'':'disabled'}>Print result</button></div></div>`;
+};
+
+V.results=()=>{
+ const d=derived(),st=S.settings,{dist,home:hm}=standings(),pubs=d.events.filter(e=>S.published[e.id]);
+ const mx=Math.max(1,...dist.map(r=>r.pts));
+ const top=dist.filter(r=>r.pts>0&&r.rank<=3);
+ const list=pubs.filter(e=>!resItem||e.item===resItem);
+ return`<h2>Results &amp; championship</h2><p class="sub">${pubs.length} of ${d.events.length} competition results published. District points: individual items ${st.points.ind.join(' / ')}, group items ${st.points.grp.join(' / ')} for 1st / 2nd / 3rd (change in Setup). Tied entries share the position and its points.</p>
+ <div class="card"><h3>District championship – top three get the trophy</h3>
+ ${top.length?`<div class="podium">${top.map(r=>`<div class="pod p${r.rank}"><small>${['','Overall champion','Second place','Third place'][r.rank]}</small><b>${esc(r.k)}</b><span>${r.pts} points · ${r.m[0]} first, ${r.m[1]} second, ${r.m[2]} third</span></div>`).join('')}</div>`:'<p class="mut">No published results yet.</p>'}
+ ${dist.map(r=>`<div class="bar ${r.pts&&r.rank<=3?'top'+r.rank:''}"><span>${r.rank}. ${esc(r.k)}</span><i style="width:${r.pts/mx*100}%"></i><span class="n"><b>${r.pts}</b></span></div>`).join('')}
+ <div class="btns" style="margin-top:12px"><button class="ghost" data-act="printChamp">Print championship table</button><button class="ghost" data-act="csvResults">Export results CSV</button><button class="ghost" data-act="printAll" ${pubs.length?'':'disabled'}>Print all event results</button></div></div>
+ <div class="grid">
+ <div class="card"><h3>Home-wise points</h3><div class="scroll"><table><tr><th>#</th><th>Home</th><th class="n">I</th><th class="n">II</th><th class="n">III</th><th class="n">Points</th></tr>${hm.filter(r=>r.pts).map(r=>`<tr><td>${r.rank}</td><td class="small">${esc(home(r.k)?.name)}</td><td class="n">${r.m[0]}</td><td class="n">${r.m[1]}</td><td class="n">${r.m[2]}</td><td class="n"><b>${r.pts}</b></td></tr>`).join('')||'<tr><td colspan="6" class="mut">No points yet</td></tr>'}</table></div></div>
+ <div class="card"><h3>Event winners – trophies</h3><label class="f" style="margin-bottom:10px">Item<select id="resItem"><option value="">All items</option>${S.items.map(i=>`<option value="${i.id}" ${i.id===resItem?'selected':''}>${esc(i.ml)} (${esc(i.en)})</option>`).join('')}</select></label>
+ <div style="display:grid;gap:10px">${list.map(e=>`<div class="res"><h4>${esc(evLabel(e))}</h4><table>${ranking(e).filter(r=>r.pos<=3).map(r=>{const x=entry(r.key);return`<tr><td class="pos pos${r.pos}">${ROMAN[r.pos]}</td><td class="chest">${esc(x.chest)}</td><td>${esc(x.team?item(e.item).en+' team':x.name)}<br><span class="small mut">${esc(home(x.home)?.name)}</span></td><td class="n">${r.total}</td></tr>`}).join('')}</table></div>`).join('')||'<p class="mut">No published results for this selection.</p>'}</div></div>
+ </div>`;
+};
+
+V.setup=()=>{
+ const st=S.settings,inp=(k,v,t='text',x='')=>`<input data-k="${k}" ${t==='number'?'data-t="n" type="number"':`type="${t}"`} value="${esc(v)}" ${x}>`;
+ return`<h2>Setup</h2><p class="sub">Every rule here can be changed after the demonstration. Changes save immediately.</p>
+ <div class="card"><h3>Demonstration &amp; data</h3><div class="btns"><button data-act="demo" data-confirm>Load demo data</button><button class="ghost" data-act="demoMarks" data-confirm>Fill demo marks &amp; publish all</button><button class="ghost" data-act="export">Export backup (JSON)</button><button class="ghost" data-act="import">Import backup</button><button class="warn" data-act="reset" data-confirm>Erase everything</button></div><p class="small mut">Demo data uses made-up names. Loading it replaces current registrations, marks and schedule.</p></div>
+ <div class="grid">
+ <div class="card"><h3>Fest</h3><label class="f">Fest name${inp('settings.festName',st.festName)}</label><label class="f" style="margin-top:8px">Organiser line 1${inp('settings.org1',st.org1)}</label><label class="f" style="margin-top:8px">Organiser line 2${inp('settings.org2',st.org2)}</label></div>
+ <div class="card"><h3>Age categories</h3><label class="f">Age calculated as on${inp('settings.ageDate',st.ageDate,'date')}</label><table style="margin-top:8px"><tr><th>Category</th><th>Min age</th><th>Max age</th><th>Chest letter</th></tr>${st.cats.map((c,i)=>`<tr><td>${inp(`settings.cats.${i}.name`,c.name)}</td><td>${inp(`settings.cats.${i}.min`,c.min,'number')}</td><td>${inp(`settings.cats.${i}.max`,c.max,'number')}</td><td>${inp(`settings.cats.${i}.letter`,c.letter,'text','maxlength="2"')}</td></tr>`).join('')}</table><label class="f" style="margin-top:8px">Max individual items per child${inp('settings.maxInd',st.maxInd,'number')}</label></div>
+ <div class="card"><h3>District points</h3><table><tr><th></th><th>1st</th><th>2nd</th><th>3rd</th></tr><tr><td>Individual item</td>${[0,1,2].map(i=>`<td>${inp(`settings.points.ind.${i}`,st.points.ind[i],'number')}</td>`).join('')}</tr><tr><td>Group item</td>${[0,1,2].map(i=>`<td>${inp(`settings.points.grp.${i}`,st.points.grp[i],'number')}</td>`).join('')}</tr></table>
+ <label class="f" style="margin-top:10px">Marks per judge${inp('settings.judgeMax',st.judgeMax,'number')}</label><label class="f" style="margin-top:8px">Mark entry<select data-k="settings.markMode"><option value="criteria" ${st.markMode==='criteria'?'selected':''}>By criteria (4 × 25, as last year)</option><option value="total" ${st.markMode==='total'?'selected':''}>Single total per judge</option></select></label></div>
+ <div class="card"><h3>Chest numbers</h3><label class="f">Style<select data-k="settings.chestStyle"><option value="alpha" ${st.chestStyle==='alpha'?'selected':''}>Category letter + number (A101, B101, C101; teams GOP01)</option><option value="numeric" ${st.chestStyle==='numeric'?'selected':''}>Numeric, last-year style (girls 101+, boys 301+, teams 601+)</option></select></label>
+ <div class="row" style="margin-top:8px"><label class="f">Letter style starts at${inp('settings.chestStart',st.chestStart,'number')}</label><label class="f">Girls from${inp('settings.numGirls',st.numGirls,'number')}</label><label class="f">Boys from${inp('settings.numBoys',st.numBoys,'number')}</label><label class="f">Teams from${inp('settings.numTeams',st.numTeams,'number')}</label></div><p class="small mut">A new style applies when you re-number everyone in Chest numbers.</p></div>
+ <div class="card"><h3>Stages</h3>${st.stages.map((s,i)=>`<div class="row" style="margin-bottom:6px"><label class="f">Stage ${i+1}${inp(`settings.stages.${i}`,s)}</label><div class="fit"><button class="sm warn" data-act="delStage" data-i="${i}" data-confirm ${st.stages.length<2?'disabled':''}>Remove</button></div></div>`).join('')}<button class="sm ghost" data-act="addStage">Add stage</button></div>
+ <div class="card"><h3>Days &amp; timing</h3>${st.days.map((x,i)=>`<div class="row" style="margin-bottom:6px"><label class="f">Label${inp(`settings.days.${i}.label`,x.label)}</label><label class="f">Start${inp(`settings.days.${i}.start`,x.start,'time')}</label><label class="f">End${inp(`settings.days.${i}.end`,x.end,'time')}</label><div class="fit"><button class="sm warn" data-act="delDay" data-i="${i}" data-confirm ${st.days.length<2?'disabled':''}>Remove</button></div></div>`).join('')}<button class="sm ghost" data-act="addDay">Add day</button>
+ <div class="row" style="margin-top:10px"><label class="f">Min. gap between a child's events (min)${inp('settings.gap',st.gap,'number')}</label><label class="f">Changeover per competition (min)${inp('settings.changeover',st.changeover,'number')}</label></div></div>
+ </div>
+ <div class="card"><h3>Items</h3><p class="small mut">Minutes = per performance for stage items; total duration for off-stage items. Criteria are separated by “|”.</p><div class="scroll"><table><tr><th>Code</th><th>Item</th><th>Type</th><th>Off-stage</th><th>Stage</th><th>Day</th><th>Minutes</th><th>Categories</th><th>Gender</th><th>Team size</th><th>Criteria</th></tr>
+ ${S.items.map((it,i)=>`<tr><td><b>${it.id}</b></td><td style="min-width:170px">${inp(`items.${i}.ml`,it.ml)}${inp(`items.${i}.en`,it.en)}</td><td>${it.type==='I'?'Individual':'Group'}</td><td><input type="checkbox" data-k="items.${i}.off" data-t="b" ${it.off?'checked':''} aria-label="Off-stage"></td><td><select data-k="items.${i}.stage" data-t="n" style="min-width:150px"><option value="-1">Auto</option>${st.stages.map((s,j)=>`<option value="${j}" ${+it.stage===j?'selected':''}>${esc(s)}</option>`).join('')}</select></td><td><select data-k="items.${i}.day" data-t="n" style="min-width:100px"><option value="-1">Auto</option>${st.days.map((x,j)=>`<option value="${j}" ${+(it.day??-1)===j?'selected':''}>${esc(x.label)}</option>`).join('')}</select></td><td style="width:80px">${inp(`items.${i}.dur`,it.dur,'number')}</td><td>${st.cats.map(c=>`<label class="chk" style="padding:3px 6px;margin:1px"><input type="checkbox" data-arr="items.${i}.cats" value="${c.id}" ${it.cats.includes(c.id)?'checked':''}>${c.id}</label>`).join('')}</td><td>${['F','M'].map(g=>`<label class="chk" style="padding:3px 6px;margin:1px"><input type="checkbox" data-arr="items.${i}.genders" value="${g}" ${it.genders.includes(g)?'checked':''}>${g}</label>`).join('')}</td><td style="width:120px">${it.type==='G'?`<div class="row" style="gap:4px">${inp(`items.${i}.min`,it.min,'number')}${inp(`items.${i}.max`,it.max,'number')}</div>`:'–'}</td><td style="min-width:280px"><input data-k="items.${i}.criteria" data-t="list" value="${esc(it.criteria.join(' | '))}"></td></tr>`).join('')}
+ </table></div></div>
+ <div class="card"><h3>Children's Homes &amp; districts</h3><div class="scroll"><table><tr><th>Home</th><th>District</th><th>Children</th></tr>${S.homes.map((h,i)=>`<tr><td style="min-width:280px">${inp(`homes.${i}.name`,h.name)}</td><td><select data-k="homes.${i}.district">${DISTRICTS.map(k=>`<option ${k===h.district?'selected':''}>${k}</option>`).join('')}</select></td><td><select data-k="homes.${i}.g"><option value="F" ${h.g==='F'?'selected':''}>Girls</option><option value="M" ${h.g==='M'?'selected':''}>Boys</option><option value="X" ${h.g==='X'?'selected':''}>Mixed</option></select></td></tr>`).join('')}</table></div><button class="sm ghost" style="margin-top:8px" data-act="addHome">Add home</button></div>`;
+};
+
+/* ---------------- render & routing ---------------- */
+function render(){
+ const h=location.hash.slice(1);view=V[h]?h:'dashboard';
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+view));
+ $('#festTitle').textContent=S.settings.festName;
+ $('#festSub').textContent=S.settings.org1+' · '+S.settings.org2;
+ $('#main').innerHTML=V[view]();
+}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+
+/* ---------------- demo data ---------------- */
+const GN=['Anjali','Devika','Aswathy','Nandana','Fathima','Gopika','Sreelakshmi','Ann Mary','Diya','Meenakshi','Aparna','Nihara','Ayisha','Riya','Gayathri','Krishnapriya','Sneha','Athira','Haritha','Shifana','Vaiga','Theertha','Neha','Amrutha'];
+const BN=['Arjun','Abhinav','Adithyan','Muhammed','Akhil','Sreehari','Vishnu','Rahul','Nihal','Alan','Abhishek','Gokul','Aswin','Fahad','Joel','Kiran','Midhun','Sanjay','Basil','Hrithik','Devanand','Sidharth','Amal','Navaneeth'];
+function demo(){
+ const st=S.settings,rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+ Object.assign(S,{children:[],teamChest:{},sched:{},unplaced:[],schedSig:'',order:{},marks:{},absent:{},published:{}});D=null;
+ const ref=new Date(st.ageDate+'T00:00'),minA=Math.min(...st.cats.map(c=>+c.min)),maxA=Math.max(...st.cats.map(c=>+c.max));
+ for(const h of S.homes){const n=5+rnd(6);for(let i=0;i<n;i++){
+  const g=h.g==='X'?pick(['F','M']):h.g,age=minA+rnd(maxA-minA+1),dob=new Date(ref);dob.setFullYear(ref.getFullYear()-age);dob.setDate(dob.getDate()-1-rnd(360));
+  const ch={id:uid(),home:h.id,name:pick(g==='F'?GN:BN)+' '+String.fromCharCode(65+rnd(26)),dob:ymd(dob),g,ind:[],grp:[],contact:'Superintendent',phone:'',chest:null};
+  const c=childCat(ch);if(!c)continue;
+  const taken=new Set(S.children.filter(x=>x.home===h.id&&x.g===g&&childCat(x)===c).flatMap(x=>x.ind));
+  ch.ind=shuffle(S.items.filter(it=>it.type==='I'&&it.cats.includes(c)&&it.genders.includes(g)&&!taken.has(it.id))).slice(0,1+rnd(+st.maxInd)).map(it=>it.id);
+  S.children.push(ch)}}
+ for(const h of S.homes)for(const c of st.cats)for(const g of['F','M']){
+  const kids=S.children.filter(x=>x.home===h.id&&x.g===g&&childCat(x)===c.id);if(kids.length<2)continue;
+  for(const it of shuffle(S.items.filter(it=>it.type==='G'&&it.cats.includes(c.id)&&it.genders.includes(g))).slice(0,1+rnd(2))){const team=kids.filter(()=>Math.random()<.85);if(team.length<2)continue;for(const k of team)k.grp.push(it.id)}}
+ save();
+}
+function demoMarks(){
+ const d=derived(),r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+ for(const e of d.events){const it=item(e.item),n=nCrit(it),mx=cMax(it);S.marks[e.id]={};S.absent[e.id]={};
+  for(const k of e.entries){if(Math.random()<.03){S.absent[e.id][k]=true;continue}const q=Math.random();S.marks[e.id][k]=[0,1,2].map(()=>Array.from({length:n},()=>Math.min(mx,Math.round(mx*(.45+.4*q)+r(-2,2)))))}
+  S.published[e.id]=true;order(e)}
+ save();
+}
+
+/* ---------------- events ---------------- */
+function setPath(p,v){const ks=p.split('.');let o=S;for(let i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks.at(-1)]=v}
+function getPath(p){return p.split('.').reduce((o,k)=>o?.[k],S)}
+const armed=new WeakMap();
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-act]');if(!b)return;
+ if(b.hasAttribute('data-confirm')&&armed.get(b)!==true){armed.set(b,true);b.dataset.txt=b.textContent;b.textContent='Click again to confirm';b.classList.add('armed');setTimeout(()=>{if(b.isConnected){armed.delete(b);b.textContent=b.dataset.txt;b.classList.remove('armed')}},4000);return}
+ const a=b.dataset.act,id=b.dataset.id,i=+b.dataset.i,d=derived(),st=S.settings;
+ switch(a){
+ case'demo':demo();toast(`Loaded ${S.children.length} demo children.`);location.hash==='#dashboard'?render():location.hash='#dashboard';break;
+ case'demoMarks':if(!d.events.length){toast('Load or register children first.');break}if(!Object.keys(S.sched).length)runScheduler();if(S.children.some(c=>!c.chest))assignChest(false);demoMarks();toast('Demo marks entered and all results published.');location.hash='#results';break;
+ case'saveChild':{syncForm();const ch={...form,id:form.id||uid(),name:form.name.trim()};delete ch._err;const er=validateChild(ch);if(er.length){form._err=er;redrawForm();break}
+  const old=S.children.find(x=>x.id===ch.id);const c=childCat(ch);ch.chest=old?.chest||null;
+  if(ch.chest&&old&&(childCat(old)!==c||old.g!==ch.g)&&st.chestStyle==='alpha'){ch.chest=null;toast('Category changed – chest number cleared; assign a new one.')}
+  if(old)Object.assign(old,ch);else S.children.push(ch);save();toast(old?'Child updated.':`Saved ${ch.name}.`);
+  form={...blankForm(),home:ch.home,contact:ch.contact,phone:ch.phone,g:home(ch.home)?.g!=='X'?ch.g:''};render();$('#f_name')?.focus();break}
+ case'edit':{const c=S.children.find(x=>x.id===id);form={...structuredClone(c)};render();$('#regForm').scrollIntoView({behavior:'smooth'});break}
+ case'cancelEdit':case'clearForm':form=blankForm();render();break;
+ case'del':S.children=S.children.filter(x=>x.id!==id);save();toast('Deleted.');render();break;
+ case'assign':{const n=assignChest(false);toast(n?`Assigned ${n} chest number${n>1?'s':''}.`:'Nothing new to assign.');render();break}
+ case'reassign':{const n=assignChest(true);toast(`Re-numbered ${n} children and teams.`);render();break}
+ case'sched':{if(!d.events.length){toast('Register children first.');break}const r=runScheduler();toast(`Scheduled ${r.placed} competitions${r.unplaced?`, ${r.unplaced} did not fit`:''}.`);render();break}
+ case'day':schedDay=i;selEv=null;render();break;
+ case'pickEv':selEv=id;render();$('#evEdit')?.scrollIntoView({behavior:'smooth',block:'center'});break;
+ case'closeEv':selEv=null;render();break;
+ case'moveEv':{const e=d.evMap[selEv];const s=+$('#e_stage').value,dy=+$('#e_day').value,t=toMin($('#e_start').value);S.sched[selEv]={stage:s,day:dy,start:t,end:t+evDur(e),locked:true};S.unplaced=(S.unplaced||[]).filter(x=>x!==selEv);schedDay=dy;save();toast('Moved and locked.');render();break}
+ case'unlockEv':S.sched[selEv].locked=false;save();render();break;
+ case'redraw':{const e=d.evMap[selEv];S.order[selEv]=shuffle(e.entries);save();toast('New performance order drawn.');render();break}
+ case'judge':curJ=i;render();break;
+ case'publish':{const e=d.evMap[judgeEv];if(!complete(e)){toast('Marks missing: every present entry needs all three judges\' marks.');break}if(!ranking(e).length){toast('No marks entered.');break}S.published[judgeEv]=true;save();toast('Result published.');render();break}
+ case'unpublish':delete S.published[judgeEv];save();render();break;
+ case'printResult':doPrint(resultHTML(d.evMap[judgeEv]));break;
+ case'printSheets':{const e=d.evMap[judgeEv],it=item(e.item),o=order(e),crits=st.markMode==='total'?['Marks']:it.criteria,mx=cMax(it),J=S.judges[it.id]||[],x=S.sched[e.id];
+  doPrint([0,1,2].map(j=>`<div class="pb">${ph(evTitle(e),`<div>${esc(it.ml)} – Score sheet</div><div>Judge ${j+1}: ${esc(J[j]||'________________')}${x?` · ${esc(st.days[x.day]?.label)} · ${esc(st.stages[x.stage])}`:''}</div>`)}<table><tr><th>#</th><th>Chest No.</th>${crits.map(c=>`<th>${esc(c)} (${mx})</th>`).join('')}<th>Total (${st.judgeMax})</th></tr>${o.map((k,i)=>`<tr><td>${i+1}</td><td>${esc(entry(k).chest)}</td>${crits.map(()=>'<td></td>').join('')}<td></td></tr>`).join('')}</table><p style="margin-top:30px">Signature of Judge: ____________________</p></div>`).join(''));break}
+ case'printAll':doPrint(d.events.filter(e=>S.published[e.id]).map(e=>resultHTML(e,true)).join(''));break;
+ case'printChamp':{const{dist}=standings();doPrint(ph('DISTRICT CHAMPIONSHIP')+`<table><tr><th>Rank</th><th>District</th><th>First</th><th>Second</th><th>Third</th><th>Points</th></tr>${dist.map(r=>`<tr><td>${r.rank}</td><td>${esc(r.k)}</td><td>${r.m[0]}</td><td>${r.m[1]}</td><td>${r.m[2]}</td><td><b>${r.pts}</b></td></tr>`).join('')}</table>`);break}
+ case'printChest':{const by=S.homes.map(h=>({h,kids:S.children.filter(c=>c.home===h.id).sort((a,b)=>ncmp(a.chest,b.chest)),teams:d.teams.filter(t=>t.home===h.id)})).filter(x=>x.kids.length);
+  doPrint(by.map(x=>`<div class="pb">${ph('CHEST NUMBERS',`<div>${esc(x.h.name)}</div>`)}<table><tr><th>Chest</th><th>Name</th><th>Category</th><th>Individual items</th><th>Group items</th></tr>${x.kids.map(c=>`<tr><td>${esc(c.chest||'')}</td><td>${esc(c.name)}</td><td>${esc(catName(childCat(c)))} ${GEN[c.g]}</td><td>${c.ind.map(i=>esc(item(i)?.ml)).join(', ')}</td><td>${c.grp.map(i=>esc(item(i)?.ml)).join(', ')}</td></tr>`).join('')}</table>${x.teams.length?`<p><b>Group teams</b></p><table><tr><th>Chest</th><th>Item</th><th>Category</th><th>Members</th></tr>${x.teams.map(t=>`<tr><td>${esc(S.teamChest[t.key]||'')}</td><td>${esc(item(t.item).ml)}</td><td>${esc(catName(t.cat))} ${GEN[t.g]}</td><td>${t.members.map(m=>esc(d.childMap[m]?.name)).join(', ')}</td></tr>`).join('')}</table>`:''}</div>`).join(''));break}
+ case'printBadges':doPrint(`<div class="badges">${[...S.children].sort((a,b)=>ncmp(a.chest,b.chest)).map(c=>`<div class="badge"><div>${esc(st.festName)}</div><b>${esc(c.chest||'')}</b><div>${esc(catName(childCat(c)))} ${GEN[c.g]}</div></div>`).join('')}</div>`);break;
+ case'printTT':doPrint(st.days.map((x,dy)=>`<div class="pb">${ph('PROGRAMME SCHEDULE',`<div>${esc(x.label)}</div>`)}${st.stages.map((s,si)=>{const l=d.events.filter(e=>S.sched[e.id]?.day===dy&&S.sched[e.id].stage===si).sort((a,b)=>S.sched[a.id].start-S.sched[b.id].start);return l.length?`<h3>${esc(s)}</h3><table><tr><th>Time</th><th>Item</th><th>Category</th><th>Entries</th></tr>${l.map(e=>`<tr><td>${toHM(S.sched[e.id].start)} – ${toHM(S.sched[e.id].end)}</td><td>${esc(item(e.item).ml)} (${esc(item(e.item).en)})</td><td>${esc(catName(e.cat))} ${GEN[e.g]}</td><td>${e.entries.length}</td></tr>`).join('')}</table>`:''}).join('')}</div>`).join(''));break;
+ case'printOrder':doPrint(d.events.filter(e=>S.sched[e.id]).sort((a,b)=>{const x=S.sched[a.id],y=S.sched[b.id];return x.day-y.day||x.stage-y.stage||x.start-y.start}).map(e=>{const x=S.sched[e.id];return`<div style="break-inside:avoid;margin-bottom:12px"><b>${esc(evLabel(e))}</b> — ${esc(st.days[x.day].label)}, ${esc(st.stages[x.stage])}, ${toHM(x.start)}<br>${order(e).map((k,i)=>`${i+1}. ${esc(entry(k).chest)}`).join(' &nbsp; ')}</div>`}).join(''));break;
+ case'csvChildren':download('registrations.csv',csv([['Chest','Name','DOB','Age','Category','Gender','Home','District','Contact','Phone','Individual items','Group items'],...S.children.map(c=>[c.chest,c.name,dmy(c.dob),ageOn(c.dob),catName(childCat(c)),GEN[c.g],home(c.home)?.name,home(c.home)?.district,c.contact,c.phone,c.ind.map(i=>item(i)?.ml).join('; '),c.grp.map(i=>item(i)?.ml).join('; ')])]),'text/csv');break;
+ case'csvChest':download('chest-numbers.csv',csv([['Chest','Type','Name / Item','Category','Gender','Home','District','Members'],...S.children.map(c=>[c.chest,'Individual',c.name,catName(childCat(c)),GEN[c.g],home(c.home)?.name,home(c.home)?.district,'']),...d.teams.map(t=>[S.teamChest[t.key],'Group',item(t.item).en,catName(t.cat),GEN[t.g],home(t.home)?.name,home(t.home)?.district,t.members.map(m=>d.childMap[m]?.name).join('; ')])]),'text/csv');break;
+ case'csvSched':download('schedule.csv',csv([['Day','Stage','Start','End','Item','Category','Gender','Entries','Performance order'],...d.events.filter(e=>S.sched[e.id]).map(e=>{const x=S.sched[e.id];return[st.days[x.day]?.label,st.stages[x.stage],toHM(x.start),toHM(x.end),item(e.item).ml+' ('+item(e.item).en+')',catName(e.cat),GEN[e.g],e.entries.length,order(e).map(k=>entry(k).chest).join(' ')]})]),'text/csv');break;
+ case'csvResults':download('results.csv',csv([['Item','Category','Gender','Position','Chest','Participant','Home','District','Total marks','Points'],...d.events.filter(e=>S.published[e.id]).flatMap(e=>{const it=item(e.item),tbl=it.type==='I'?st.points.ind:st.points.grp;return ranking(e).filter(r=>r.pos<=3).map(r=>{const x=entry(r.key);return[it.ml+' ('+it.en+')',catName(e.cat),GEN[e.g],ROMAN[r.pos],x.chest,x.team?x.members:x.name,home(x.home)?.name,home(x.home)?.district,r.total,tbl[r.pos-1]]})})]),'text/csv');break;
+ case'export':download(`childrensfest-backup-${ymd(new Date())}.json`,JSON.stringify(S),'application/json');break;
+ case'import':$('#importFile').click();break;
+ case'reset':S=defaults();save();form=null;toast('All data erased.');render();break;
+ case'addStage':st.stages.push(`വേദി-${st.stages.length+1}`);save();render();break;
+ case'delStage':st.stages.splice(i,1);S.items.forEach(it=>{if(+it.stage===i)it.stage=-1;else if(+it.stage>i)it.stage--});S.sched={};save();toast('Stage removed – rebuild the schedule.');render();break;
+ case'addDay':st.days.push({label:`Day ${st.days.length+1}`,start:'09:30',end:'18:00'});save();render();break;
+ case'delDay':st.days.splice(i,1);S.items.forEach(it=>{if(+it.day===i)it.day=-1;else if(+it.day>i)it.day--});S.sched={};save();toast('Day removed – rebuild the schedule.');render();break;
+ case'addHome':S.homes.push({id:'h'+uid(),name:'New home',district:DISTRICTS[0],g:'F'});save();render();break;
+ }
+});
+document.addEventListener('change',ev=>{
+ const t=ev.target;
+ if(t.id==='f_home'||t.id==='f_dob'||t.id==='f_g'){syncForm();if(t.id==='f_home'){const h=home(form.home);if(h&&h.g!=='X')form.g=h.g}
+  const c=catOfAge(ageOn(form.dob));form.ind=form.ind.filter(i=>{const it=item(i);return(!c||it.cats.includes(c))&&(!form.g||it.genders.includes(form.g))});form.grp=form.grp.filter(i=>{const it=item(i);return(!c||it.cats.includes(c))&&(!form.g||it.genders.includes(form.g))});redrawForm(t.id);return}
+ if(t.dataset.fi){syncForm();const arr=form[t.dataset.fi];if(t.checked){if(!arr.includes(t.value))arr.push(t.value)}else form[t.dataset.fi]=arr.filter(x=>x!==t.value);form._err=null;redrawForm();return}
+ if(t.id==='regHome'){regHome=t.value;render();return}
+ if(t.id==='judgeEv'){judgeEv=t.value;render();return}
+ if(t.id==='resItem'){resItem=t.value;render();return}
+ if(t.dataset.abs!==undefined&&t.dataset.abs){((S.absent[judgeEv]??={}))[t.dataset.abs]=t.checked;save();render();return}
+ if(t.dataset.judge!==undefined){const it=item(derived().evMap[judgeEv].item);(S.judges[it.id]??=['','',''])[+t.dataset.judge]=t.value;save();return}
+ if(t.dataset.k){let v=t.value;if(t.dataset.t==='n')v=v===''?'':+v;if(t.dataset.t==='b')v=t.checked;if(t.dataset.t==='list')v=v.split('|').map(s=>s.trim()).filter(Boolean);setPath(t.dataset.k,v);save();if(/^settings\.(festName|org)/.test(t.dataset.k))render();toast('Saved.');return}
+ if(t.dataset.arr){const a=getPath(t.dataset.arr);const n=t.checked?[...new Set([...a,t.value])]:a.filter(x=>x!==t.value);setPath(t.dataset.arr,n);save();toast('Saved.');return}
+});
+document.addEventListener('input',ev=>{
+ const t=ev.target;
+ if(t.id==='regQ'){regQ=t.value;const p=t.selectionStart;render();const q=$('#regQ');q.focus();q.setSelectionRange(p,p);return}
+ if(t.dataset.mk){
+  const e=derived().evMap[judgeEv],it=item(e.item),[k,c]=t.dataset.mk.split('|'),mx=cMax(it);
+  let v=t.value===''?'':+t.value;const bad=v!==''&&(isNaN(v)||v<0||v>mx);t.classList.toggle('bad',bad);if(bad)return;
+  const m=(S.marks[e.id]??={})[k]??=[[],[],[]];m[curJ][+c]=v;persist();
+  const q=s=>document.querySelector(s);
+  q(`[data-jt="${CSS.escape(k)}"]`).textContent=jTotal(e.id,k,curJ,it)??'–';
+  const tt=total(e.id,k,it),pt=partial(e.id,k,it);q(`[data-gt="${CSS.escape(k)}"]`).innerHTML=`<b>${tt??(pt!=null?pt+'…':'–')}</b>`;
+  const rk=Object.fromEntries(ranking(e).map(r=>[r.key,r.pos]));document.querySelectorAll('[data-rk]').forEach(td=>{const p=rk[td.dataset.rk];td.innerHTML=p&&p<=3?`<span class="pos${p}">${ROMAN[p]}</span>`:''});
+ }
+});
+document.addEventListener('keydown',ev=>{
+ const t=ev.target;if(ev.key==='Enter'&&t.dataset?.mk){ev.preventDefault();const all=[...document.querySelectorAll('input.mk:not(:disabled)')];all[all.indexOf(t)+1]?.focus()}
+});
+$('#importFile').addEventListener('change',ev=>{
+ const f=ev.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const x=JSON.parse(r.result);if(x?.v!==1||!Array.isArray(x.children))throw new Error('not a fest backup');S=x;save();form=null;toast(`Imported ${S.children.length} children.`);render()}catch(e){toast('Import failed: '+e.message)}ev.target.value=''};
+ r.readAsText(f);
+});
+render();
+window.cfest={get state(){return S},derived:()=>derived(),clashes,runScheduler,ranking,standings};
+}
+</script>
+</body>
+</html>
